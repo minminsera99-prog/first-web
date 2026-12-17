@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>민경희의 보고서양식 - 사무직을 위한 따뜻한 문서 도우미</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard 및 둥근 감성의 Gowun Dodum / Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        latte: {
+                            50: '#FDFBF7',   /* 메인 크림 배경 */
+                            100: '#F7F1E8',  /* 연한 베이지 카드 배경 */
+                            200: '#EDE0D4',  /* 테두리 및 구분선 */
+                            300: '#DDB892',  /* 따뜻한 카라멜 포인트 */
+                            400: '#B08968',  /* 밀크초코 서브 컬러 */
+                            600: '#7F5539',  /* 코코아 브라운 메인 타이틀 */
+                            800: '#58311E',  /* 다크 에스프레소 본문 */
+                        },
+                        strawberry: {
+                            100: '#FDE8E8',
+                            400: '#F28482',  /* 딸기 케이크 포인트 컬러 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        cute: ['"Gowun Dodum"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #58311E;
+            /* 첨부 이미지의 부드러운 곡선 배경 패턴 모티브 */
+            background-image: radial-gradient(#EDE0D4 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DDB892;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B08968;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-latte-300 selection:text-white">
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-latte-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 로고 및 사이트 이름 -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetForm()">
+                <!-- 귀여운 라떼 아트 고양이 SVG 아이콘 (첨부 이미지 모티브) -->
+                <div class="w-10 h-10 bg-latte-100 rounded-2xl border-2 border-latte-300 flex items-center justify-center shadow-inner">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 머그컵 -->
+                        <path d="M14 26H46V42C46 49.732 39.732 56 32 56H28C20.268 56 14 49.732 14 42V26Z" fill="#EDE0D4" stroke="#7F5539" stroke-width="3"/>
+                        <path d="M46 30H51C54.3137 30 57 32.6863 57 36C57 39.3137 54.3137 42 51 42H46" stroke="#7F5539" stroke-width="3" stroke-linecap="round"/>
+                        <!-- 라떼 거품 & 고양이 귀 -->
+                        <path d="M16 26C16 21 20 18 22 18L24 12L29 17C31 16.5 33 16.5 35 17L40 12L42 18C44 18 44 21 44 26H16Z" fill="#FFFDF9" stroke="#7F5539" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- 고양이 눈 & 코 -->
+                        <circle cx="26" cy="22" r="1.5" fill="#7F5539"/>
+                        <circle cx="34" cy="22" r="1.5" fill="#7F5539"/>
+                        <path d="M29 24L30 25L31 24" stroke="#F28482" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black text-latte-600 tracking-tight">민경희의 보고서양식</h1>
+                    <p class="text-xs text-latte-400 hidden sm:block">바쁜 사무직을 위한 포근한 기본틀 생성기</p>
+                </div>
+            </div>
+
+            <!-- 우측 사용자 상태 및 로그인 버튼 (제공해주신 로그인 HTML 기능 연동) -->
+            <div class="flex items-center gap-3">
+                <span id="userGreeting" class="hidden text-sm font-bold text-latte-600 bg-latte-100 px-3 py-1.5 rounded-full border border-latte-200">
+                    ☕ <span id="displayUsername">김대리</span>님 환영해요!
+                </span>
+                <button id="authModalBtn" onclick="toggleLoginModal(true)" class="flex items-center gap-1.5 bg-latte-600 hover:bg-latte-800 text-white text-sm font-bold px-4 py-2 rounded-full transition shadow-sm">
+                    <i data-lucide="user-circle" class="w-4 h-4"></i>
+                    <span id="authBtnText">로그인</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 배너 (첨부 이미지의 감성 타이틀 반영) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 w-full">
+        <div class="bg-white rounded-3xl border-2 border-latte-200 p-6 sm:p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- 장식용 곡선 라인 (첨부 이미지 배경 디테일) -->
+            <svg class="absolute top-0 right-0 w-64 h-64 text-latte-100 -z-0 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <path d="M20 10 C 80 50, 40 120, 120 150 C 180 170, 160 200, 200 200" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                <path d="M60 0 C 120 40, 80 110, 160 140" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <div class="z-10 max-w-xl">
+                <div class="inline-flex items-center gap-1.5 bg-strawberry-100 text-strawberry-400 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    <span>🍰 사무실 칼퇴 도우미</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-latte-600 leading-snug mb-2">
+                    오늘도 수고하는 당신을 위한<br>깔끔한 보고서 기본틀
+                </h2>
+                <p class="text-sm sm:text-base text-latte-400 leading-relaxed">
+                    복잡한 문서 서식 고민은 그만! <strong>발송문, 공고문, 회의록</strong> 기본 양식을 선택하고 내용만 채우면 한글(문서)과 엑셀 파일로 바로 내려받을 수 있어요.
+                </p>
+            </div>
+
+            <!-- 우측 카페 디저트 일러스트 배지 -->
+            <div class="z-10 flex items-center gap-3 bg-latte-100/80 p-4 rounded-2xl border border-latte-200 shrink-0">
+                <div class="text-center px-2">
+                    <div class="text-2xl mb-1">📄</div>
+                    <div class="text-xs font-bold text-latte-600">발송문</div>
+                </div>
+                <div class="h-8 w-px bg-latte-200"></div>
+                <div class="text-center px-2">
+                    <div class="text-2xl mb-1">📢</div>
+                    <div class="text-xs font-bold text-latte-600">공고문</div>
+                </div>
+                <div class="h-8 w-px bg-latte-200"></div>
+                <div class="text-center px-2">
+                    <div class="text-2xl mb-1">📝</div>
+                    <div class="text-xs font-bold text-latte-600">회의록</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 작업 공간 (좌측: 입력 및 양식 선택 / 우측: 실시간 미리보기 및 다운로드) -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-4 w-full flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- 좌측 패널: 양식 선택 및 내용 입력 (5컬럼) -->
+            <div class="lg:col-span-5 space-y-5">
+                
+                <!-- 1단계: 양식 선택 카드 -->
+                <div class="bg-white rounded-3xl border-2 border-latte-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-black text-latte-600 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-latte-600 text-white text-xs flex items-center justify-center">1</span>
+                            문서 양식 선택하기
+                        </h3>
+                        <span class="text-xs text-latte-400 font-medium">기본틀 선택</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectTemplate('dispatch')" id="tab-dispatch" class="template-tab active flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-latte-600 bg-latte-100 text-latte-800 font-bold transition">
+                            <span class="text-xl mb-1">✉️</span>
+                            <span class="text-xs sm:text-sm">발송문 양식</span>
+                        </button>
+                        <button type="button" onclick="selectTemplate('notice')" id="tab-notice" class="template-tab flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-latte-200 bg-white hover:bg-latte-50 text-latte-400 font-bold transition">
+                            <span class="text-xl mb-1">📌</span>
+                            <span class="text-xs sm:text-sm">공고문 양식</span>
+                        </button>
+                        <button type="button" onclick="selectTemplate('minutes')" id="tab-minutes" class="template-tab flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-latte-200 bg-white hover:bg-latte-50 text-latte-400 font-bold transition">
+                            <span class="text-xl mb-1">🗒️</span>
+                            <span class="text-xs sm:text-sm">회의록 양식</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2단계: 세부 항목 입력 & Gemini AI 초안 작성 연결 영역 -->
+                <div class="bg-white rounded-3xl border-2 border-latte-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-base font-black text-latte-600 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-latte-600 text-white text-xs flex items-center justify-center">2</span>
+                            기본 내용 입력
+                        </h3>
+                        <!-- 샘플 채우기 버튼 -->
+                        <button type="button" onclick="fillSampleData()" class="text-xs font-bold text-latte-600 bg-latte-100 hover:bg-latte-200 px-3 py-1.5 rounded-full transition flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-strawberry-400"></i>
+                            예시 채우기
+                        </button>
+                    </div>
+
+                    <!-- 동적 입력 폼 컨테이너 -->
+                    <form id="docForm" class="space-y-4" oninput="updatePreview()">
+                        <!-- JS로 선택한 양식에 맞는 입력 필드가 렌더링됩니다 -->
+                    </form>
+
+                    <!-- AI 연동 섹션 (요구사항 8번: 나중에 Gemini API를 연결할 수 있도록 구조화) -->
+                    <div class="mt-6 pt-5 border-t-2 border-dashed border-latte-200">
+                        <div class="bg-latte-100/70 rounded-2xl p-4 border border-latte-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-black text-latte-600 flex items-center gap-1.5">
+                                    <span class="bg-strawberry-400 text-white px-2 py-0.5 rounded-full text-[10px]">AI 준비됨</span>
+                                    Gemini AI 자동 초안 도우미
+                                </span>
+                                <span class="text-[11px] text-latte-400">API 연결 구조</span>
+                            </div>
+                            <p class="text-xs text-latte-400 mb-3">
+                                핵심 키워드만 적으면 AI가 격식에 맞는 본문 초안을 작성해 줍니다. (현재 데모 템플릿으로 동작하며 코드 내 API 키 연동 가능)
+                            </p>
+                            <div class="flex gap-2">
+                                <input type="text" id="aiKeywordInput" placeholder="예: 하반기 워크숍 일정 안내 및 참석 회신 요청" class="flex-grow text-xs bg-white border border-latte-200 rounded-xl px-3 py-2 focus:outline-none focus:border-latte-600">
+                                <button type="button" id="aiGenerateBtn" onclick="handleGeminiAIDraft()" class="bg-latte-400 hover:bg-latte-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shrink-0 flex items-center gap-1 shadow-sm">
+                                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                                    AI 초안 생성
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측 패널: 문서 미리보기 및 한글/엑셀 다운로드 (7컬럼) -->
+            <div class="lg:col-span-7 space-y-4">
+                
+                <!-- 상단 액션 바 (복사, 초기화, 한글/엑셀 다운로드 버튼) -->
+                <div class="bg-white rounded-3xl border-2 border-latte-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-latte-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <span class="text-sm font-black text-latte-600">실시간 양식 미리보기</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- 내용 복사 버튼 -->
+                        <button type="button" onclick="copyDocumentText()" class="flex items-center gap-1.5 bg-latte-100 hover:bg-latte-200 text-latte-800 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            텍스트 복사
+                        </button>
+
+                        <!-- 한글파일(.hwp 호환 문서 .doc) 다운로드 -->
+                        <button type="button" onclick="downloadHancomDoc()" class="flex items-center gap-1.5 bg-[#2B7DE9] hover:bg-[#1E64C8] text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            한글/문서 파일 받기
+                        </button>
+
+                        <!-- 엑셀파일(.xls) 다운로드 -->
+                        <button type="button" onclick="downloadExcelFile()" class="flex items-center gap-1.5 bg-[#217346] hover:bg-[#185634] text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                            엑셀 파일 받기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- A4 용지 스타일 미리보기 영역 -->
+                <div class="bg-latte-200/50 p-3 sm:p-6 rounded-3xl border-2 border-latte-200 overflow-x-auto">
+                    <div id="documentPreviewArea" class="bg-white w-full min-h-[580px] mx-auto p-6 sm:p-10 shadow-md rounded-xl border border-gray-200 text-gray-900">
+                        <!-- 자바스크립트로 선택된 양식의 표준 문서 표가 렌더링됩니다 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="mt-12 border-t-2 border-latte-200 bg-white/80 py-6 text-center text-xs text-latte-400">
+        <p class="font-bold text-latte-600 mb-1">민경희의 보고서양식</p>
+        <p>사무직 근로자의 빠르고 정확한 문서 작성을 응원합니다 ☕</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 로그인 모달 (사용자가 제공한 기본 로그인 HTML 폼을 디자인 테마에 맞춰 통합) -->
+    <!-- ===================================================================== -->
+    <div id="loginModal" class="fixed inset-0 bg-latte-800/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-latte-50 border-2 border-latte-300 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-xl relative animate-fade-in">
+            <!-- 닫기 버튼 -->
+            <button onclick="toggleLoginModal(false)" class="absolute top-5 right-5 text-latte-400 hover:text-latte-800 p-1 rounded-full hover:bg-latte-100 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-latte-100 border-2 border-latte-300 rounded-2xl mx-auto flex items-center justify-center mb-3 text-2xl">
+                    ☕
+                </div>
+                <h2 id="modalTitle" class="text-2xl font-black text-latte-600">로그인</h2>
+                <p id="modalSubtitle" class="text-xs text-latte-400 mt-1">로그인하면 작성자 부서와 이름이 양식에 자동 입력돼요!</p>
+            </div>
+
+            <!-- 사용자 제공 HTML 기반 로그인/회원가입 폼 -->
+            <form id="loginForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-latte-600 mb-1.5">아이디 (또는 성함)</label>
+                    <input type="text" name="username" id="loginUsername" required placeholder="예: 민경희"
+                        class="w-full bg-white border-2 border-latte-200 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-latte-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-latte-600 mb-1.5">비밀번호</label>
+                    <input type="password" name="password" id="loginPassword" required placeholder="••••••••"
+                        class="w-full bg-white border-2 border-latte-200 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-latte-600">
+                </div>
+
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full bg-latte-600 hover:bg-latte-800 text-white font-bold py-3 rounded-2xl transition shadow-md mt-2">
+                    로그인
+                </button>
+            </form>
+
+            <div class="mt-5 text-center">
+                <a href="#signup" onclick="toggleAuthMode(event)" id="toggleAuthLink" class="text-xs font-bold text-latte-400 hover:text-latte-600 underline underline-offset-4">
+                    아직 회원이 아니신가요?
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 알림 토스트 메시지 (alert() 대신 사용) -->
+    <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-latte-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+        <span id="toastIcon">✨</span>
+        <span id="toastText">알림 메시지</span>
+    </div>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        // =========================================================================
+        // 1. 전역 상태 관리 및 기본 템플릿 데이터
+        // =========================================================================
+        let currentTemplate = 'dispatch'; // 'dispatch' (발송문), 'notice' (공고문), 'minutes' (회의록)
+        let isSignupMode = false;
+        let currentUser = null;
+
+        // 오늘 날짜 기본값 (YYYY-MM-DD)
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        // 각 양식별 입력 필드 정의
+        const formSchemas = {
+            dispatch: [
+                { id: 'docNum', label: '문서번호', type: 'text', placeholder: '예: 총무-2026-0412호', default: '기획-2026-001호' },
+                { id: 'docDate', label: '시행일자', type: 'date', default: todayStr },
+                { id: 'receiver', label: '수신 (받는 곳)', type: 'text', placeholder: '예: 각 부서장 및 전 임직원', default: '각 부서장 및 관계자 귀하' },
+                { id: 'sender', label: '발신 (보내는 곳)', type: 'text', placeholder: '예: 경영지원팀장', default: '경영지원팀장 (민경희)' },
+                { id: 'title', label: '제목', type: 'text', placeholder: '발송문 제목을 입력하세요', default: '2026년도 상반기 정기 업무 협조 요청의 건' },
+                { id: 'content', label: '본문 내용', type: 'textarea', placeholder: '발송할 주요 내용을 입력하세요', default: '1. 귀 부서의 무궁한 발전을 기원합니다.\n2. 원활한 업무 추진을 위하여 아래와 같이 자료 제출을 요청하오니 기한 내 회신하여 주시기 바랍니다.\n\n  가. 제출기한: 2026년 12월 20일(금) 17:00까지\n  나. 제출방법: 사내 업무시스템 및 담당자 이메일 접수\n  다. 문의사항: 경영지원팀 민경희 대리 (내선 1234)' },
+                { id: 'attachment', label: '붙임 (첨부파일)', type: 'text', placeholder: '예: 1. 세부 안내문 1부. 끝.', default: '1. 세부 추진 계획서 1부.  끝.' }
+            ],
+            notice: [
+                { id: 'noticeNum', label: '공고번호', type: 'text', placeholder: '예: 공고 제2026-15호', default: '공고 제2026-01호' },
+                { id: 'title', label: '공고명', type: 'text', placeholder: '공고 제목을 입력하세요', default: '2026년도 사내 복리후생 제도 개편 안내 공고' },
+                { id: 'target', label: '공고 대상', type: 'text', placeholder: '예: 전 임직원 및 협력사 직원', default: '당사 전 임직원' },
+                { id: 'period', label: '공고 및 시행기간', type: 'text', placeholder: '예: 2026. 12. 15. ~ 2026. 12. 31.', default: `${todayStr} ~ 별도 안내 시까지` },
+                { id: 'content', label: '공고 상세 내용', type: 'textarea', placeholder: '공고할 세부 사항을 입력하세요', default: '임직원의 업무 효율 증진과 쾌적한 근무 환경 조성을 위하여 아래와 같이 사내 복리후생 제도를 개편하여 공고합니다.\n\n1. 주요 변경사항\n  - 자기계발비 및 도서구입비 지원 한도 상향\n  - 유연근무제(시차출퇴근제) 신청 절차 간소화\n\n2. 유의사항\n  - 세부 신청 기준은 사내 게시판 안내문을 참고하시기 바랍니다.' },
+                { id: 'docDate', label: '공고일자', type: 'date', default: todayStr },
+                { id: 'publisher', label: '공고 기관/부서장', type: 'text', placeholder: '예: 주식회사 대표이사', default: '경영지원본부장' }
+            ],
+            minutes: [
+                { id: 'title', label: '회의명', type: 'text', placeholder: '예: 12월 3주차 주간 업무보고 회의', default: '주간 정기 업무 공유 및 프로젝트 점검 회의' },
+                { id: 'docDate', label: '회의 일시', type: 'text', placeholder: '예: 2026년 12월 15일(화) 14:00 ~ 15:00', default: `${todayStr} 14:00 ~ 15:00` },
+                { id: 'location', label: '회의 장소', type: 'text', placeholder: '예: 본관 3층 대회의실 (또는 화상회의)', default: '본사 3층 카페테리아 라운지 회의실' },
+                { id: 'attendees', label: '참석자', type: 'text', placeholder: '예: 김부장, 이과장, 민경희 대리 외 3명', default: '기획팀장, 마케팅팀장, 민경희 대리 (작성자)' },
+                { id: 'agenda', label: '회의 안건', type: 'text', placeholder: '예: 1. 신규 사업 추진 현황  2. 예산 집행 점검', default: '1. 분기별 주요 업무 추진 현황 점검\n2. 부서 간 협업 일정 조율' },
+                { id: 'content', label: '주요 논의 및 결정사항', type: 'textarea', placeholder: '회의 중 논의된 핵심 내용과 결정사항을 적으세요', default: '[논의사항]\n- 현재 진행 중인 프로젝트의 1차 시안 검토 완료\n- 외부 협력사 미팅 일정을 차주 수요일로 확정\n\n[결정사항 및 향후 일정]\n- 차주 월요일까지 수정안 취합 완료 (담당: 민경희 대리)\n- 최종 보고서 양식 표준화 적용' }
+            ]
+        };
+
+        // 예시 채우기용 풍부한 실무 데이터
+        const samplePresets = {
+            dispatch: {
+                docNum: '총무-2026-1215호',
+                docDate: todayStr,
+                receiver: '전 부서장 및 팀원 일동',
+                sender: '총무인사팀장',
+                title: '연말연시 사무실 보안 점검 및 휴무 일정 안내의 건',
+                content: '1. 올 한 해 각자의 자리에서 최선을 다해주신 임직원 여러분께 깊이 감사드립니다.\n2. 연말연시 연휴 기간 중 사무실 안전 및 보안 유지를 위하여 아래와 같이 협조를 요청드립니다.\n\n  가. 연휴 기간: 2026. 12. 31.(목) ~ 2027. 01. 03.(일)\n  나. 협조 사항:\n    - 퇴근 전 개인 PC 및 모니터 전원 완전 차단\n    - 주요 대외비 문서 시건장치 보관 철저\n    - 창문 잠금 및 전열기구 플러그 분리 확인',
+                attachment: '1. 연휴 기간 비상연락망 1부.  끝.'
+            },
+            notice: {
+                noticeNum: '공고 제2026-88호',
+                title: '2027년도 상반기 사내 동호회 신규 개설 및 지원 공고',
+                target: '본사 및 지사 재직 임직원 전체',
+                period: '2026. 12. 15. ~ 2026. 12. 24. (10일간)',
+                content: '활기찬 조직문화 조성과 임직원 간 소통 활성화를 위해 2027년도 상반기 사내 동호회를 아래와 같이 모집 공고합니다.\n\n1. 신청 자격: 사내 임직원 5인 이상으로 구성된 모임\n2. 지원 혜택: 월 활동비 지원(1인당 3만원) 및 사내 회의실 우선 대관\n3. 신청 방법: 동호회 개설 신청서를 작성하여 경영지원팀 담당자에게 제출',
+                docDate: todayStr,
+                publisher: '주식회사 대표이사'
+            },
+            minutes: {
+                title: '차세대 업무 포털 리뉴얼 킥오프(Kick-off) 회의록',
+                docDate: `${todayStr} 10:30 ~ 11:40`,
+                location: '본관 5층 스마트 회의실 A',
+                attendees: '박상무, 최팀장, 민경희 대리, 정주임',
+                agenda: '1. 기존 사내 문서 양식 불편사항 도출  2. 표준 템플릿 구축 방향 확정',
+                content: '[주요 논의 내용]\n- 부서별로 상이한 발송문, 공고문, 회의록 양식을 하나로 통일하기로 함.\n- 한글 파일뿐만 아니라 데이터 정리를 위한 엑셀 변환 기능도 필수 반영.\n\n[결정 사항 (Action Item)]\n1. 표준 양식 3종 초안 확정: ~ 12월 18일 (담당: 민경희 대리)\n2. 부서별 피드백 수렴: ~ 12월 22일 (담당: 각 팀 파트장)'
+            }
+        };
+
+        // =========================================================================
+        // 2. 초기화 및 UI 렌더링 함수
+        // =========================================================================
+        window.onload = function () {
+            lucide.createIcons();
+            renderFormInputs();
+            updatePreview();
+        };
+
+        // 양식 탭 선택
+        function selectTemplate(templateKey) {
+            currentTemplate = templateKey;
+            
+            // 탭 버튼 스타일 업데이트
+            document.querySelectorAll('.template-tab').forEach(btn => {
+                btn.classList.remove('border-latte-600', 'bg-latte-100', 'text-latte-800');
+                btn.classList.add('border-latte-200', 'bg-white', 'text-latte-400');
+            });
+            const activeTab = document.getElementById(`tab-${templateKey}`);
+            activeTab.classList.remove('border-latte-200', 'bg-white', 'text-latte-400');
+            activeTab.classList.add('border-latte-600', 'bg-latte-100', 'text-latte-800');
+
+            renderFormInputs();
+            updatePreview();
+        }
+
+        // 선택된 양식에 맞춰 입력 폼 생성
+        function renderFormInputs() {
+            const formContainer = document.getElementById('docForm');
+            const fields = formSchemas[currentTemplate];
+            
+            formContainer.innerHTML = fields.map(field => {
+                let defaultValue = field.default || '';
+                // 로그인 상태일 경우 작성자/발신자 필드에 사용자 이름 자동 반영
+                if (currentUser && (field.id === 'sender' || field.id === 'attendees')) {
+                    defaultValue = defaultValue.replace('민경희', currentUser);
+                }
+
+                if (field.type === 'textarea') {
+                    return `
+                        <div>
+                            <label for="field-${field.id}" class="block text-xs font-bold text-latte-600 mb-1">${field.label}</label>
+                            <textarea id="field-${field.id}" rows="5" placeholder="${field.placeholder}"
+                                class="w-full bg-latte-50/50 border-2 border-latte-200 rounded-2xl px-3.5 py-2.5 text-sm text-latte-800 focus:outline-none focus:border-latte-600 focus:bg-white transition leading-relaxed">${defaultValue}</textarea>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div>
+                            <label for="field-${field.id}" class="block text-xs font-bold text-latte-600 mb-1">${field.label}</label>
+                            <input type="${field.type}" id="field-${field.id}" value="${defaultValue}" placeholder="${field.placeholder}"
+                                class="w-full bg-latte-50/50 border-2 border-latte-200 rounded-2xl px-3.5 py-2 text-sm text-latte-800 focus:outline-none focus:border-latte-600 focus:bg-white transition">
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // 현재 입력된 폼 데이터 가져오기
+        function getFormValues() {
+            const values = {};
+            formSchemas[currentTemplate].forEach(field => {
+                const el = document.getElementById(`field-${field.id}`);
+                values[field.id] = el ? el.value : '';
+            });
+            return values;
+        }
+
+        // 줄바꿈을 <br>로 변환 (HTML 이스케이프 포함)
+        function formatMultiline(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\n/g, "<br>");
+        }
+
+        // 우측 실시간 문서 미리보기 렌더링 (공문서 표준 표 스타일)
+        function updatePreview() {
+            const val = getFormValues();
+            const previewArea = document.getElementById('documentPreviewArea');
+
+            if (currentTemplate === 'dispatch') {
+                // ① 발송문 기본양식
+                previewArea.innerHTML = `
+                    <div id="exportableDocument" style="font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #111;">
+                        <div style="text-align: center; border-bottom: 3px double #333; padding-bottom: 12px; margin-bottom: 20px;">
+                            <h1 style="font-size: 24px; font-weight: bold; letter-spacing: 6px; margin: 0;">업 무 발 송 문</h1>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 18%; text-align: center;">문서번호</th>
+                                <td style="border: 1px solid #666; padding: 8px; width: 32%;">${val.docNum || '-'}</td>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 18%; text-align: center;">시행일자</th>
+                                <td style="border: 1px solid #666; padding: 8px; width: 32%;">${val.docDate || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">수 &nbsp;&nbsp;&nbsp; 신</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px;">${val.receiver || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">발 &nbsp;&nbsp;&nbsp; 신</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px;">${val.sender || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">제 &nbsp;&nbsp;&nbsp; 목</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px; font-weight: bold;">${val.title || '-'}</td>
+                            </tr>
+                        </table>
+                        <div style="border: 1px solid #666; padding: 20px; min-height: 280px; font-size: 14px; line-height: 1.7; margin-bottom: 16px;">
+                            ${formatMultiline(val.content)}
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 18%; text-align: center;">붙 &nbsp;&nbsp;&nbsp; 임</th>
+                                <td style="border: 1px solid #666; padding: 8px;">${val.attachment || '없음'}</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: right; margin-top: 32px; font-size: 16px; font-weight: bold;">
+                            ${val.sender || ''} (인)
+                        </div>
+                    </div>
+                `;
+            } else if (currentTemplate === 'notice') {
+                // ② 공고문 기본양식
+                previewArea.innerHTML = `
+                    <div id="exportableDocument" style="font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #111;">
+                        <div style="font-size: 13px; color: #444; margin-bottom: 8px;">${val.noticeNum || '공고 제2026-00호'}</div>
+                        <div style="text-align: center; border-top: 2px solid #222; border-bottom: 2px solid #222; padding: 16px 0; margin-bottom: 24px; background-color: #faf8f5;">
+                            <h1 style="font-size: 24px; font-weight: bold; letter-spacing: 8px; margin: 0 0 8px 0;">공 고 문</h1>
+                            <div style="font-size: 15px; font-weight: bold; color: #333;">[ ${val.title || '공고 제목'} ]</div>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 22%; text-align: center;">공고 대상</th>
+                                <td style="border: 1px solid #666; padding: 8px;">${val.target || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">공고 및 시행기간</th>
+                                <td style="border: 1px solid #666; padding: 8px;">${val.period || '-'}</td>
+                            </tr>
+                        </table>
+                        <div style="border: 1px solid #666; padding: 22px; min-height: 290px; font-size: 14px; line-height: 1.75; margin-bottom: 28px;">
+                            ${formatMultiline(val.content)}
+                        </div>
+                        <div style="text-align: center; font-size: 14px; margin-bottom: 16px;">
+                            ${val.docDate || todayStr}
+                        </div>
+                        <div style="text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 2px;">
+                            ${val.publisher || '경영지원본부장'} (직인생략)
+                        </div>
+                    </div>
+                `;
+            } else if (currentTemplate === 'minutes') {
+                // ③ 회의록 기본양식
+                previewArea.innerHTML = `
+                    <div id="exportableDocument" style="font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #111;">
+                        <div style="text-align: center; border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 20px;">
+                            <h1 style="font-size: 24px; font-weight: bold; letter-spacing: 10px; margin: 0;">회 의 록</h1>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px;">
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 18%; text-align: center;">회 의 명</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px; font-weight: bold;">${val.title || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">회의일시</th>
+                                <td style="border: 1px solid #666; padding: 8px; width: 32%;">${val.docDate || '-'}</td>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; width: 18%; text-align: center;">회의장소</th>
+                                <td style="border: 1px solid #666; padding: 8px; width: 32%;">${val.location || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">참 석 자</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px;">${val.attendees || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">회의안건</th>
+                                <td colspan="3" style="border: 1px solid #666; padding: 8px; line-height: 1.5;">${formatMultiline(val.agenda)}</td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <tr>
+                                <th style="border: 1px solid #666; background-color: #f4f1ea; padding: 8px; text-align: center;">주요 논의 및 결정사항</th>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #666; padding: 18px; min-height: 260px; vertical-align: top; font-size: 14px; line-height: 1.7;">
+                                    ${formatMultiline(val.content)}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        // =========================================================================
+        // 3. 버튼 액션: 예시 채우기, 초기화, 복사, 한글파일, 엑셀파일 다운로드
+        // =========================================================================
+        function fillSampleData() {
+            const preset = samplePresets[currentTemplate];
+            if (!preset) return;
+            Object.keys(preset).forEach(key => {
+                const el = document.getElementById(`field-${key}`);
+                if (el) el.value = preset[key];
+            });
+            updatePreview();
+            showToast('🍰 실무 예시 데이터가 채워졌어요!');
+        }
+
+        function resetForm() {
+            renderFormInputs();
+            updatePreview();
+            showToast('🔄 기본 양식으로 초기화되었습니다.');
+        }
+
+        // 텍스트 복사 기능 (iFrame 환경 호환 execCommand 사용)
+        function copyDocumentText() {
+            const docEl = document.getElementById('exportableDocument');
+            if (!docEl) return;
+            const range = document.createRange();
+            range.selectNode(docEl);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            try {
+                document.execCommand('copy');
+                showToast('📋 문서 내용이 클립보드에 복사되었습니다!');
+            } catch (err) {
+                showToast('⚠️ 복사에 실패했습니다.');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        // 파일명 생성 도우미
+        function getExportFileName(ext) {
+            const names = { dispatch: '발송문', notice: '공고문', minutes: '회의록' };
+            const val = getFormValues();
+            const cleanTitle = (val.title || '기본양식').replace(/[\\/:*?"<>|]/g, '').slice(0, 20);
+            return `민경희의보고서양식_${names[currentTemplate]}_${cleanTitle}.${ext}`;
+        }
+
+        // 한글/워드 호환 문서 파일 다운로드 (.doc HTML 기반 표준 서식)
+        function downloadHancomDoc() {
+            const docContent = document.getElementById('exportableDocument').innerHTML;
+            const htmlDocument = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>민경희의 보고서양식</title></head>
+                <body>${docContent}</body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', htmlDocument], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = getExportFileName('doc'); // 한글(HWP) 및 워드에서 표 서식 그대로 열림
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('📄 한글/문서 파일이 다운로드되었습니다! (한글 프로그램에서 바로 열려요)');
+        }
+
+        // 엑셀 파일 다운로드 (.xls HTML Table 기반)
+        function downloadExcelFile() {
+            const docContent = document.getElementById('exportableDocument').innerHTML;
+            const excelTemplate = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head><meta charset="utf-8"></head>
+                <body>${docContent}</body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', excelTemplate], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = getExportFileName('xls');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('📊 엑셀(.xls) 파일이 다운로드되었습니다!');
+        }
+
+        // =========================================================================
+        // 4. Gemini API 연결 구조 (요구사항 8번: 추후 API 키만 넣으면 바로 동작하도록 설계)
+        // =========================================================================
+        async function handleGeminiAIDraft() {
+            const keyword = document.getElementById('aiKeywordInput').value.trim();
+            if (!keyword) {
+                showToast('✏️ AI에게 부탁할 핵심 키워드를 먼저 입력해주세요!');
+                document.getElementById('aiKeywordInput').focus();
+                return;
+            }
+
+            const btn = document.getElementById('aiGenerateBtn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin">⏳</span> 작성중...`;
+
+            // ---------------------------------------------------------------------
+            // [Gemini API 연동 가이드]
+            // 나중에 실제 Gemini API를 연결할 때는 아래 apiKey 변수에 키를 입력하고
+            // 주석 처리된 fetch 호출부의 주석을 해제하시면 즉시 작동합니다.
+            // ---------------------------------------------------------------------
+            const apiKey = ""; // <-- 여기에 Gemini API Key를 입력하세요.
+            const docTypeNames = { dispatch: '공식 발송문', notice: '사내 공고문', minutes: '업무 회의록' };
+            
+            try {
+                if (apiKey) {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    const prompt = `당신은 유능한 대한민국 사무직 문서 작성 전문가입니다. 다음 주제에 맞춰 격식 있고 깔끔한 '${docTypeNames[currentTemplate]}' 본문 내용만 작성해주세요. 주제: ${keyword}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+                    const data = await response.json();
+                    const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (generatedText) {
+                        document.getElementById('field-title').value = keyword;
+                        document.getElementById('field-content').value = generatedText.trim();
+                        updatePreview();
+                        showToast('✨ Gemini AI가 문서 초안을 완성했습니다!');
+                    }
+                } else {
+                    // API 키가 연결되기 전 작동하는 스마트 모의 생성기 (구조 테스트용)
+                    await new Promise(resolve => setTimeout(resolve, 700));
+                    
+                    document.getElementById('field-title').value = `${keyword}의 건`;
+                    let mockDraft = '';
+                    if (currentTemplate === 'dispatch') {
+                        mockDraft = `1. 귀 부서의 무궁한 발전을 기원합니다.\n2. '${keyword}'과 관련하여 아래와 같이 업무 협조를 요청드리오니 확인 후 회신하여 주시기 바랍니다.\n\n  가. 주요 내용: ${keyword} 세부 일정 및 추진 사항 공유\n  나. 요청 사항: 관련 자료 검토 및 담당자 의견 회신\n  다. 회신 기한: 금주 금요일 16:00까지`;
+                    } else if (currentTemplate === 'notice') {
+                        mockDraft = `'${keyword}'에 관하여 아래와 같이 사내 공고하오니 임직원 여러분의 많은 관심과 협조 바랍니다.\n\n1. 공고 목적: ${keyword} 안내 및 원활한 시행\n2. 세부 사항:\n  - 시행 일자 및 대상자는 상단 표를 참고해 주시기 바랍니다.\n  - 관련 문의사항은 담당 부서로 연락해 주시기 바랍니다.`;
+                    } else {
+                        mockDraft = `[주요 논의사항]\n- '${keyword}' 추진 배경 및 세부 일정에 대한 부서별 의견 공유\n- 예상되는 이슈 사항 점검 및 해결 방안 논의\n\n[결정사항 및 향후 계획]\n- 금일 논의된 내용을 바탕으로 세부 실행 계획서 작성 진행\n- 차주 정기 회의 시 진행 경과 재점검 예정`;
+                    }
+                    document.getElementById('field-content').value = mockDraft;
+                    updatePreview();
+                    showToast('🤖 AI 초안 구조 테스트 완료! (코드에 Gemini API 키를 연결하면 실제 AI가 생성합니다)');
+                }
+            } catch (error) {
+                showToast('⚠️ AI 생성 중 오류가 발생했습니다. 설정을 확인해주세요.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        // =========================================================================
+        // 5. 로그인 및 회원가입 모달 제어 (제공된 HTML 폼 기능 구현)
+        // =========================================================================
+        function toggleLoginModal(show) {
+            const modal = document.getElementById('loginModal');
+            if (show) {
+                if (currentUser) {
+                    // 이미 로그인 상태면 로그아웃 처리
+                    currentUser = null;
+                    document.getElementById('userGreeting').classList.add('hidden');
+                    document.getElementById('authBtnText').textContent = '로그인';
+                    showToast('👋 로그아웃 되었습니다.');
+                    return;
+                }
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function toggleAuthMode(e) {
+            e.preventDefault();
+            isSignupMode = !isSignupMode;
+            document.getElementById('modalTitle').textContent = isSignupMode ? '회원가입' : '로그인';
+            document.getElementById('loginSubmitBtn').textContent = isSignupMode ? '가입하기' : '로그인';
+            document.getElementById('toggleAuthLink').textContent = isSignupMode 
+                ? '이미 계정이 있으신가요? 로그인하기' 
+                : '아직 회원이 아니신가요?';
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            if (!username) return;
+
+            currentUser = username;
+            document.getElementById('displayUsername').textContent = currentUser;
+            document.getElementById('userGreeting').classList.remove('hidden');
+            document.getElementById('authBtnText').textContent = '로그아웃';
+            
+            toggleLoginModal(false);
+            renderFormInputs();
+            updatePreview();
+            showToast(`☕ ${currentUser}님 환영합니다! 양식에 이름이 자동 반영되었어요.`);
+        }
+
+        // 토스트 알림 표시
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
